@@ -30,7 +30,7 @@ const doctors: Doctor[] = [
   {
     name: 'Марія Петрова',
     specialty: 'Естетичний стоматолог',
-    image: 'https://images.unsplash.com/photo-1594824436951-7f12bcce0a52?q=80&w=1200&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1754715203698-70c7ad3a879d?q=80&w=1200&auto=format&fit=crop',
     experience: '9 років',
     bio: 'Віртуоз у створенні ідеальних усмішок. Марія спеціалізується на мікроінвазивній реставрації, художньому моделюванні та встановленні ультратонких керамічних вінірів. Її філософія — максимальне збереження власних тканин зуба та природна естетика.',
     education: [
@@ -66,7 +66,7 @@ const doctors: Doctor[] = [
   {
     name: 'Андрій Мельник',
     specialty: 'Пародонтолог',
-    image: 'https://images.unsplash.com/photo-1537368910025-702804a946fe?q=80&w=1200&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1612531386530-97286d97c2d2?q=80&w=1200&auto=format&fit=crop',
     experience: '14 років',
     bio: 'Займається лікуванням захворювань ясен та мікрохірургією пародонта. Використовує сучасні лазерні технології та плазмоліфтинг для відновлення здоров\'я ясен. Його мета — міцний фундамент для кожного вашого зуба.',
     education: [
@@ -106,11 +106,11 @@ export default function Doctors() {
       <div className="section-container relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
-            <h2 className="text-4xl sm:text-5xl lg:text-7xl font-light text-[#0A0A0A] tracking-tight leading-[1.1] mb-6">
+            <h2 className="text-4xl sm:text-5xl lg:text-7xl font-light text-[#171614] tracking-tight leading-[1.1] mb-6">
               Команда <br className="hidden sm:block" />
-              <span className="font-black italic">клініки</span>
+              <span className="serif italic">клініки</span>
             </h2>
-            <p className="text-[#737373] font-light max-w-xl text-lg sm:text-xl">
+            <p className="text-[#85807A] font-light max-w-xl text-lg sm:text-xl">
               Експерти з багаторічним досвідом, які формують нові стандарти якості.
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function Doctors() {
               className="!w-[280px] sm:!w-[340px] md:!w-[400px] xl:!w-[460px] 2xl:!w-[520px] shrink-0 group relative"
             >
               <div 
-                className="relative aspect-[3/4] overflow-hidden mb-6 bg-[#FAFAFA] transition-transform duration-700 ease-out hover:scale-[0.98] cursor-pointer"
+                className="relative aspect-[3/4] overflow-hidden mb-6 bg-[#FBFAF7] transition-transform duration-700 ease-out hover:scale-[0.98] cursor-pointer"
                 onClick={() => setSelectedDoctor(doc)}
               >
                 <img 
@@ -173,13 +173,16 @@ export default function Doctors() {
                 </div>
               </div>
               
-              <div className="px-2">
-                <h3 className="text-2xl font-light text-[#0A0A0A] tracking-tight mb-2 transition-colors">
-                  {doc.name}
-                </h3>
-                <p className="text-[#737373] text-sm font-light uppercase tracking-widest">
-                  {doc.specialty}
-                </p>
+              <div className="px-2 flex items-start gap-4">
+                <span className="eyebrow text-[var(--muted-2)] pt-2">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 className="serif text-2xl text-[#171614] tracking-tight mb-2 transition-colors">
+                    {doc.name}
+                  </h3>
+                  <p className="text-[var(--muted)] text-sm font-light uppercase tracking-widest">
+                    {doc.specialty}
+                  </p>
+                </div>
               </div>
             </SwiperSlide>
           ))}
@@ -198,7 +201,7 @@ export default function Doctors() {
           >
             {/* Backdrop */}
             <div 
-              className="absolute inset-0 bg-[#0A0A0A]/90 backdrop-blur-md cursor-pointer" 
+              className="absolute inset-0 bg-[#171614]/90 backdrop-blur-md cursor-pointer" 
               onClick={() => setSelectedDoctor(null)} 
             />
 
@@ -214,7 +217,7 @@ export default function Doctors() {
               {/* Close Button */}
               <button
                 onClick={() => setSelectedDoctor(null)}
-                className="absolute top-4 right-4 md:top-6 md:right-6 p-2 bg-white/50 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none text-[#0A0A0A] hover:text-[var(--accent)] transition-colors z-20 cursor-pointer rounded-full"
+                className="absolute top-4 right-4 md:top-6 md:right-6 p-2 bg-white/50 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none text-[#171614] hover:text-[var(--accent)] transition-colors z-20 cursor-pointer rounded-full"
               >
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="square">
                   <path d="M18 6L6 18M6 6l12 12"/>
@@ -222,7 +225,7 @@ export default function Doctors() {
               </button>
 
               {/* Photo Side */}
-              <div className="w-full md:w-5/12 aspect-square md:aspect-auto relative bg-[#FAFAFA]">
+              <div className="w-full md:w-5/12 aspect-square md:aspect-auto relative bg-[#FBFAF7]">
                 <img 
                   src={selectedDoctor.image} 
                   alt={selectedDoctor.name} 
@@ -236,26 +239,26 @@ export default function Doctors() {
                   <span className="text-[var(--accent)] text-[10px] uppercase tracking-[0.2em] font-semibold mb-4 block">
                     Досвід роботи: {selectedDoctor.experience}
                   </span>
-                  <h3 className="text-3xl sm:text-4xl font-light text-[#0A0A0A] tracking-tight mb-2">
+                  <h3 className="serif text-3xl sm:text-4xl text-[#171614] tracking-tight mb-2">
                     {selectedDoctor.name}
                   </h3>
-                  <p className="text-[#737373] text-sm uppercase tracking-widest">
+                  <p className="text-[#85807A] text-sm uppercase tracking-widest">
                     {selectedDoctor.specialty}
                   </p>
                 </div>
 
                 <div className="mb-10 flex-grow">
-                  <p className="text-[#0A0A0A] font-light leading-relaxed mb-8">
+                  <p className="text-[#171614] font-light leading-relaxed mb-8">
                     {selectedDoctor.bio}
                   </p>
                   
                   <div>
-                    <h4 className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#737373] mb-4">
+                    <h4 className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#85807A] mb-4">
                       Освіта та сертифікація
                     </h4>
                     <ul className="space-y-3">
                       {selectedDoctor.education.map((item, idx) => (
-                        <li key={idx} className="flex items-start text-sm font-light text-[#0A0A0A]">
+                        <li key={idx} className="flex items-start text-sm font-light text-[#171614]">
                           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-1.5 mr-3 flex-shrink-0" />
                           <span className="leading-relaxed">{item}</span>
                         </li>

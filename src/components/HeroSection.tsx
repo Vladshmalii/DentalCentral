@@ -7,116 +7,106 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onBookingClick }: HeroSectionProps) {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center bg-[#0A0A0A] overflow-hidden">
-      {/* Cinematic Background Image */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black/30 z-10" />
-        {/* Soft radial gradient to focus center */}
-        <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/20 to-black/60 z-10" />
-        <img 
-          src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=2574&auto=format&fit=crop" 
-          alt="Premium Dental Clinic Interior" 
-          className="w-full h-full object-cover object-center transform scale-105"
-        />
-      </div>
+    <section id="hero" className="relative bg-[var(--background)] overflow-hidden">
+      <div className="grid lg:grid-cols-2">
 
-      <div className="section-container relative z-10 h-full flex flex-col justify-center">
-        
-        {/* Magazine-style Vertical Edge Text */}
-        <div className="hidden xl:flex absolute -left-12 2xl:-left-24 top-0 bottom-0 w-0 items-center justify-center pointer-events-none">
-          <div className="-rotate-90 text-white/30 text-[10px] xl:text-xs 2xl:text-sm tracking-[0.5em] xl:tracking-[0.8em] uppercase font-bold select-none mix-blend-overlay whitespace-nowrap">
-            Est. 2024 / Berestyn / Premium Dental Care
+        {/* Left: Editorial typography on warm canvas */}
+        <div className="relative flex flex-col justify-center pl-6 sm:pl-12 lg:pl-20 pr-6 sm:pr-12 lg:pr-14 xl:pr-20 py-40 lg:py-0 min-h-screen">
+
+          {/* Vertical edge marker */}
+          <div className="hidden xl:flex absolute left-6 top-0 bottom-0 w-0 items-center justify-center pointer-events-none">
+            <div className="-rotate-90 text-[var(--muted-2)] eyebrow whitespace-nowrap select-none">
+              Est. 2019 — Берестин
+            </div>
           </div>
-        </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 h-full pb-20 lg:pb-0">
-          
-          {/* Left: Typography */}
-          <motion.div 
-            className="lg:col-span-7 xl:col-span-8 flex flex-col justify-center pt-32 lg:pt-0"
+          <motion.div
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
+            className="max-w-xl"
           >
-            <motion.div 
-              className="inline-flex items-center gap-3 mb-8"
-              variants={fadeUp}
-            >
-              <span className="w-12 h-[1px] bg-white/40" />
-              <span className="text-white/60 uppercase tracking-[0.3em] text-[10px] sm:text-xs font-semibold">Естетична Стоматологія</span>
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-3 mb-10">
+              <span className="w-10 h-[1px] bg-[var(--muted-2)]" />
+              <span className="eyebrow text-[var(--accent)]">Приватна стоматологічна практика</span>
             </motion.div>
 
-            <motion.h1 
+            <motion.h1
               variants={fadeUp}
-              className="text-[3.5rem] sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[6rem] 2xl:text-[7rem] font-light tracking-tight text-white leading-[0.95] mb-6 relative z-20"
+              className="text-[2.75rem] sm:text-6xl lg:text-[4.25rem] xl:text-[5.25rem] font-light tracking-tight text-[#171614] leading-[1.02] mb-8"
             >
-              Мистецтво <br />
-              <span className="font-black italic text-[var(--accent)] drop-shadow-md">ідеальної усмішки</span>
+              Мистецтво
+              <br />
+              <span className="serif italic text-[var(--accent)]">ідеальної усмішки</span>
             </motion.h1>
 
-            <motion.p 
+            <motion.p
               variants={fadeUp}
-              className="text-white/80 text-base sm:text-lg xl:text-xl font-light max-w-lg xl:max-w-xl leading-relaxed mb-12"
+              className="text-[var(--muted)] text-base sm:text-lg font-light max-w-md leading-relaxed mb-12"
             >
-              Бездоганний сервіс, інноваційні протоколи лікування та абсолютний комфорт. Ваш еталон стоматологічної допомоги у Берестині.
+              Бездоганний сервіс, доказова медицина та ювелірна точність. Ваш еталон стоматологічної допомоги у Берестині.
             </motion.p>
+
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <button
+                onClick={onBookingClick}
+                className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#171614] text-white text-xs tracking-[0.2em] uppercase font-semibold transition-all duration-300 hover:bg-[var(--accent)] cursor-pointer"
+              >
+                Записатися на консультацію
+              </button>
+              <a
+                href="tel:+380000000000"
+                className="inline-flex items-center gap-2 text-[#171614] text-sm font-medium hover:text-[var(--accent)] transition-colors"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +380 (XX) XXX-XX-XX
+              </a>
+            </motion.div>
           </motion.div>
 
-          {/* Right: Floating Bento Booking Box */}
-          <motion.div 
-            className="lg:col-span-5 xl:col-span-4 flex flex-col justify-center"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-8 sm:p-10 rounded-[2rem] shadow-2xl relative overflow-hidden group">
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              
-              <div className="relative z-10">
-                <h2 className="text-2xl sm:text-3xl font-medium text-white mb-3">Запланувати візит</h2>
-                <p className="text-white/60 text-sm font-light mb-8 max-w-[240px]">Запишіться онлайн або просто зателефонуйте нам.</p>
-                
-                <div className="space-y-3">
-                  <button 
-                    onClick={onBookingClick}
-                    className="w-full bg-white text-black text-sm uppercase tracking-widest font-semibold py-4 px-6 rounded-xl hover:bg-[var(--accent)] hover:text-white transition-all duration-300 flex items-center justify-between group/btn"
-                  >
-                    <span>Записатись онлайн</span>
-                    <span className="text-lg group-hover/btn:translate-x-1 transition-transform">→</span>
-                  </button>
-                  
-                  <div className="flex gap-3">
-                    <a href="tel:+380000000000" className="flex-1 bg-white/5 hover:bg-white/15 border border-white/10 text-white text-[10px] sm:text-[11px] uppercase tracking-widest font-medium py-3 px-2 rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                      Дзвінок
-                    </a>
-                    <a href="viber://chat?number=%2B380000000000" className="flex-1 bg-white/5 hover:bg-[#7360F2]/40 border border-white/10 hover:border-[#7360F2]/50 text-white hover:text-white text-[10px] sm:text-[11px] uppercase tracking-widest font-medium py-3 px-2 rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                      Viber
-                    </a>
-                  </div>
-                </div>
-              </div>
+          {/* Slim credential ticker */}
+          <div className="hidden lg:block absolute bottom-0 left-0 right-0 premium-border-t">
+            <div className="pl-6 sm:pl-12 lg:pl-20 pr-6 sm:pr-12 lg:pr-14 py-6 flex items-center gap-10 text-[var(--muted)]">
+              <span className="eyebrow">6 спеціалістів</span>
+              <span className="w-1 h-1 rounded-full bg-[var(--muted-2)]" />
+              <span className="eyebrow">1500+ пацієнтів</span>
+              <span className="w-1 h-1 rounded-full bg-[var(--muted-2)]" />
+              <span className="eyebrow">Мікроскопна стоматологія</span>
             </div>
-          </motion.div>
-
+          </div>
         </div>
-      </div>
 
-      {/* Editorial Marquee Ticker */}
-      <div className="absolute bottom-10 left-0 w-full overflow-hidden z-20 pointer-events-none opacity-30 mix-blend-overlay flex">
-        <motion.div 
-          className="flex whitespace-nowrap"
-          animate={{ x: [0, "-50%"] }}
-          transition={{ repeat: Infinity, ease: "linear", duration: 30 }}
+        {/* Right: Cinematic photography */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.03 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative min-h-[52vh] lg:min-h-screen"
         >
-          <span className="text-[6rem] md:text-[8rem] xl:text-[14rem] font-black uppercase tracking-tighter leading-none text-transparent px-8" style={{ WebkitTextStroke: '2px white' }}>
-            PREMIUM CARE • ESTHETICS • IMPLANTOLOGY • 
-          </span>
-          <span className="text-[6rem] md:text-[8rem] xl:text-[14rem] font-black uppercase tracking-tighter leading-none text-transparent px-8" style={{ WebkitTextStroke: '2px white' }}>
-            PREMIUM CARE • ESTHETICS • IMPLANTOLOGY • 
-          </span>
+          <img
+            src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=2574&auto=format&fit=crop"
+            alt="Кабінет Dental Central"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+          <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[var(--background)] to-transparent" />
+
+          {/* Floating booking card */}
+          <div className="absolute bottom-6 left-6 right-6 sm:left-auto sm:right-10 sm:bottom-10 sm:w-[320px]">
+            <div className="bg-white/95 backdrop-blur-md border border-white/40 p-7 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
+              <h2 className="text-lg font-medium text-[#171614] mb-1">Запланувати візит</h2>
+              <p className="text-[var(--muted)] text-sm font-light mb-6">Оберіть зручний час онлайн.</p>
+              <button
+                onClick={onBookingClick}
+                className="w-full bg-[#171614] text-white text-xs uppercase tracking-[0.15em] font-semibold py-3.5 px-5 rounded-full hover:bg-[var(--accent)] transition-all duration-300 flex items-center justify-between group cursor-pointer"
+              >
+                <span>Записатись онлайн</span>
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+          </div>
         </motion.div>
+
       </div>
     </section>
   )

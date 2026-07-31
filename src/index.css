@@ -2,13 +2,24 @@
 
 @layer base {
   :root {
-    --background: #F5F5F7; /* Apple-style soft gray background */
-    --card: #FFFFFF; /* Pure white for bento cards */
-    --foreground: #1D1D1F; /* Apple-style dark text */
-    --accent: #0066CC; /* Premium Clinic Blue */
-    --accent-hover: #004C99;
-    --muted: #86868B;
-    --border: #E5E5EA;
+    /* Warm, editorial neutrals — whitespace is the primary material */
+    --background: #F7F5F1;      /* soft warm parchment gray */
+    --surface: #FFFFFF;         /* pure white surface */
+    --surface-alt: #FBFAF7;
+    --foreground: #171614;      /* deep warm charcoal, not pure black */
+    --ink: #0E0D0C;             /* near-black for dark sections */
+    --muted: #85807A;           /* warm muted gray for body copy on light */
+    --muted-2: #B9B4AB;         /* faint labels / disabled */
+    --border: #E7E2D9;          /* hairline warm border */
+    --border-dark: rgba(255, 255, 255, 0.12);
+
+    /* Premium accent — used sparingly, never as large fills */
+    --accent: #2F5A85;
+    --accent-hover: #234769;
+    --accent-tint: #EEF2F4;
+
+    --font-serif: 'Fraunces', 'Iowan Old Style', 'Georgia', serif;
+    --font-sans: 'Instrument Sans', -apple-system, system-ui, sans-serif;
   }
 
   html {
@@ -20,15 +31,20 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: 'Nunito Sans', system-ui, sans-serif;
+    font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
     line-height: 1.6;
     letter-spacing: -0.01em;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     font-weight: 400;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #fff;
   }
 
   /* Premium Invisible Scrollbar */
@@ -36,21 +52,20 @@
     width: 4px;
     height: 4px;
   }
-  
+
   ::-webkit-scrollbar-track {
     background: transparent;
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background-color: rgba(0, 0, 0, 0.1);
     border-radius: 10px;
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
     background-color: rgba(0, 0, 0, 0.3);
   }
 
-  /* Hide scrollbar for Firefox */
   * {
     scrollbar-width: thin;
     scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
@@ -81,6 +96,12 @@
     }
   }
 
+  /* Editorial serif — used for luxury accents inside headlines */
+  .serif {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
   /* Thin elegant lines */
   .premium-border {
     border: 1px solid var(--border);
@@ -99,6 +120,14 @@
     text-wrap: balance;
   }
 
+  /* Small uppercase editorial label */
+  .eyebrow {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-weight: 600;
+  }
+
   /* Interaction */
   .hover-trigger .hover-target {
     transition: all 500ms ease-out;
@@ -106,7 +135,7 @@
 
   /* Bento UI Styles */
   .bento-card {
-    background-color: var(--card);
+    background-color: var(--surface);
     border-radius: 1.5rem;
     padding: 2rem;
     transition: all 500ms ease-out;
@@ -118,7 +147,7 @@
       padding: 3rem;
     }
   }
-  
+
   .bento-card:hover {
     transform: scale(1.01);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.05);

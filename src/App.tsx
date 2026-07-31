@@ -2,11 +2,15 @@ import { useState } from 'react'
 import { HelmetProvider, Helmet } from 'react-helmet-async'
 import Header from '@/components/Header'
 import HeroSection from '@/components/HeroSection'
-import Features from '@/components/Features'
+import TrustBar from '@/components/TrustBar'
+import BeforeAfter from '@/components/BeforeAfter'
 import Services from '@/components/Services'
 import Doctors from '@/components/Doctors'
+import Technology from '@/components/Technology'
 import Statistics from '@/components/Statistics'
-import Reviews from '@/components/Reviews'
+import Testimonials from '@/components/Testimonials'
+import Certifications from '@/components/Certifications'
+import FAQ from '@/components/FAQ'
 import CTASection from '@/components/CTASection'
 import Contacts from '@/components/Contacts'
 import Footer from '@/components/Footer'
@@ -38,11 +42,15 @@ export default function App() {
       
       <main className="bg-white">
         <HeroSection onBookingClick={openBooking} />
-        <Features />
+        <TrustBar />
+        <BeforeAfter />
         <Services />
         <Doctors />
+        <Technology />
         <Statistics />
-        <Reviews />
+        <Testimonials />
+        <Certifications />
+        <FAQ />
         <CTASection onBookingClick={openBooking} />
         <Contacts />
       </main>

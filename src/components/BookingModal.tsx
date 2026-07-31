@@ -85,13 +85,13 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
               className="bg-white rounded-3xl w-full max-w-[1050px] max-h-[92vh] flex flex-col pointer-events-auto shadow-[0_20px_60px_rgba(0,0,0,0.1)] overflow-hidden"
             >
               {/* Static Header */}
-              <div className="flex justify-between items-center p-5 sm:px-8 sm:py-6 border-b border-[#E5E5E5] shrink-0 bg-white z-30">
-                <h2 className="text-xl sm:text-2xl font-medium text-[#0A0A0A] tracking-tight">Запланувати візит</h2>
+              <div className="flex justify-between items-center p-5 sm:px-8 sm:py-6 border-b border-[#E7E2D9] shrink-0 bg-white z-30">
+                <h2 className="text-xl sm:text-2xl font-medium text-[#171614] tracking-tight">Запланувати візит</h2>
                 <button
                   onClick={onClose}
-                  className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F5F5F7] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F1EDE5] transition-colors"
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="1.5">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171614" strokeWidth="1.5">
                     <path d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
@@ -106,8 +106,8 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                       <path d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-medium text-[#0A0A0A] mb-2">Ваш запит прийнято</h3>
-                  <p className="text-[#737373] text-sm">Адміністратор зателефонує вам найближчим часом для підтвердження часу.</p>
+                  <h3 className="text-2xl font-medium text-[#171614] mb-2">Ваш запит прийнято</h3>
+                  <p className="text-[#85807A] text-sm">Адміністратор зателефонує вам найближчим часом для підтвердження часу.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="p-5 sm:p-6 lg:p-8 grid md:grid-cols-[1fr_1.1fr] gap-6 lg:gap-10">
@@ -115,28 +115,28 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   {/* Left Column: Form Details */}
                   <div className="flex flex-col gap-4 lg:gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-[#0A0A0A] mb-2">Ваше ім'я</label>
+                      <label className="block text-sm font-medium text-[#171614] mb-2">Ваше ім'я</label>
                       <input
                         {...register('name')}
                         placeholder="Олександр Іванов"
-                        className={`w-full p-4 bg-[#F5F5F7] border ${errors.name ? 'border-red-500' : 'border-transparent'} focus:border-[#0A0A0A] focus:bg-white outline-none transition-colors rounded-xl`}
+                        className={`w-full p-4 bg-[#F1EDE5] border ${errors.name ? 'border-red-500' : 'border-transparent'} focus:border-[#171614] focus:bg-white outline-none transition-colors rounded-xl`}
                       />
                       {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-[#0A0A0A] mb-2">Телефон</label>
+                      <label className="block text-sm font-medium text-[#171614] mb-2">Телефон</label>
                       <input
                         {...register('phone')}
                         placeholder="+380"
-                        className={`w-full p-4 bg-[#F5F5F7] border ${errors.phone ? 'border-red-500' : 'border-transparent'} focus:border-[#0A0A0A] focus:bg-white outline-none transition-colors rounded-xl`}
+                        className={`w-full p-4 bg-[#F1EDE5] border ${errors.phone ? 'border-red-500' : 'border-transparent'} focus:border-[#171614] focus:bg-white outline-none transition-colors rounded-xl`}
                       />
                       {errors.phone && <p className="mt-1 text-xs text-red-500">{errors.phone.message}</p>}
                     </div>
 
                     {/* Custom Premium Dropdown */}
                     <div className="relative z-20">
-                      <label className="block text-sm font-medium text-[#0A0A0A] mb-2">Напрямок лікування</label>
+                      <label className="block text-sm font-medium text-[#171614] mb-2">Напрямок лікування</label>
                       <Controller
                         name="service"
                         control={control}
@@ -145,9 +145,9 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                             <button
                               type="button"
                               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                              className={`w-full p-4 bg-[#F5F5F7] border ${errors.service ? 'border-red-500' : 'border-transparent'} focus:border-[#0A0A0A] outline-none transition-colors rounded-xl text-left flex justify-between items-center ${isDropdownOpen ? 'bg-white border-[#0A0A0A]' : ''}`}
+                              className={`w-full p-4 bg-[#F1EDE5] border ${errors.service ? 'border-red-500' : 'border-transparent'} focus:border-[#171614] outline-none transition-colors rounded-xl text-left flex justify-between items-center ${isDropdownOpen ? 'bg-white border-[#171614]' : ''}`}
                             >
-                              <span className={field.value ? 'text-[#0A0A0A]' : 'text-[#737373]'}>
+                              <span className={field.value ? 'text-[#171614]' : 'text-[#85807A]'}>
                                 {field.value ? SERVICES.find(s => s.id === field.value)?.label : 'Оберіть зі списку...'}
                               </span>
                               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={`transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`}>
@@ -162,7 +162,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                                   animate={{ opacity: 1, y: 0 }}
                                   exit={{ opacity: 0, y: -10 }}
                                   transition={{ duration: 0.2 }}
-                                  className="absolute w-full mt-2 bg-white border border-[#E5E5E5] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.08)] overflow-hidden z-50 max-h-[240px] overflow-y-auto"
+                                  className="absolute w-full mt-2 bg-white border border-[#E7E2D9] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.08)] overflow-hidden z-50 max-h-[240px] overflow-y-auto"
                                 >
                                   {SERVICES.map((s) => (
                                     <button
@@ -172,7 +172,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                                         field.onChange(s.id)
                                         setIsDropdownOpen(false)
                                       }}
-                                      className="w-full text-left px-5 py-4 hover:bg-[#F5F5F7] transition-colors text-sm text-[#0A0A0A] border-b border-[#E5E5E5] last:border-b-0"
+                                      className="w-full text-left px-5 py-4 hover:bg-[#F1EDE5] transition-colors text-sm text-[#171614] border-b border-[#E7E2D9] last:border-b-0"
                                     >
                                       {s.label}
                                     </button>
@@ -188,19 +188,19 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
 
                     {/* Problem Description Area */}
                     <div>
-                      <label className="block text-sm font-medium text-[#0A0A0A] mb-2">Що вас турбує?</label>
+                      <label className="block text-sm font-medium text-[#171614] mb-2">Що вас турбує?</label>
                       <textarea
                         {...register('description')}
                         placeholder="Наприклад: сильно болить зуб..."
                         rows={2}
-                        className="w-full p-4 bg-[#F5F5F7] border border-transparent focus:border-[#0A0A0A] focus:bg-white outline-none transition-colors rounded-xl resize-none"
+                        className="w-full p-4 bg-[#F1EDE5] border border-transparent focus:border-[#171614] focus:bg-white outline-none transition-colors rounded-xl resize-none"
                       />
                     </div>
 
                     {/* Direct Call Alternative moved to Left Column to balance heights */}
                     <div className="mt-auto pt-6 text-left">
-                      <p className="text-xs font-medium text-[#737373] mb-2">Не хочете заповнювати форму?</p>
-                      <a href="tel:+380000000000" className="inline-flex items-center gap-2 text-[var(--accent)] hover:text-[#0A0A0A] transition-colors font-bold text-sm sm:text-base">
+                      <p className="text-xs font-medium text-[#85807A] mb-2">Не хочете заповнювати форму?</p>
+                      <a href="tel:+380000000000" className="inline-flex items-center gap-2 text-[var(--accent)] hover:text-[#171614] transition-colors font-bold text-sm sm:text-base">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                         Зателефонуйте: +380 (XX) XXX-XX-XX
                       </a>
@@ -209,8 +209,8 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
 
                   {/* Right Column: Calendar & Time Picker */}
                   <div className="flex flex-col relative z-10">
-                    <label className="block text-sm font-medium text-[#0A0A0A] mb-2">Оберіть дату та час</label>
-                    <div className={`p-4 sm:p-5 bg-[#F5F5F7] rounded-3xl border flex flex-col justify-start flex-1 ${errors.datetime ? 'border-red-500' : 'border-transparent'}`}>
+                    <label className="block text-sm font-medium text-[#171614] mb-2">Оберіть дату та час</label>
+                    <div className={`p-4 sm:p-5 bg-[#F1EDE5] rounded-3xl border flex flex-col justify-start flex-1 ${errors.datetime ? 'border-red-500' : 'border-transparent'}`}>
                       <Controller
                         name="datetime"
                         control={control}
@@ -231,7 +231,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                     >
                       Підтвердити запис
                     </button>
-                    <p className="text-center text-[#737373] text-[9px] uppercase tracking-widest mt-3">
+                    <p className="text-center text-[#85807A] text-[9px] uppercase tracking-widest mt-3">
                       Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних.
                     </p>
                   </div>

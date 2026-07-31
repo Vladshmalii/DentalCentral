@@ -5,7 +5,7 @@ import { fadeUp, staggerContainer } from '@/lib/animations'
 const stats = [
   { value: 1500, suffix: '+', label: 'Родин довіряють нам здоров\'я', colSpan: 'md:col-span-2' },
   { value: 6, suffix: '', label: 'Вузькопрофільних спеціалістів', colSpan: 'md:col-span-1' },
-  { value: 100, suffix: '%', label: 'Стерильність та безпека', colSpan: 'md:col-span-3 bg-[#1D1D1F] text-white' },
+  { value: 100, suffix: '%', label: 'Стерильність та безпека', colSpan: 'md:col-span-3 bg-[#201F1B] text-white' },
 ]
 
 function AnimatedCounter({ end, duration = 2.5, start = false }: { end: number; duration?: number; start: boolean }) {
@@ -55,12 +55,12 @@ export default function Statistics() {
             <motion.div 
               key={i} 
               variants={fadeUp}
-              className={`rounded-3xl p-10 sm:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 flex flex-col justify-between min-h-[300px] ${stat.colSpan?.includes('bg-[#1D1D1F]') ? stat.colSpan : 'bg-white ' + stat.colSpan}`}
+              className={`rounded-3xl p-10 sm:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 flex flex-col justify-between min-h-[300px] ${stat.colSpan?.includes('bg-[#201F1B]') ? stat.colSpan : 'bg-white ' + stat.colSpan}`}
             >
               <p className={`text-sm uppercase tracking-widest font-semibold mb-8 ${stat.colSpan?.includes('text-white') ? 'text-white/60' : 'text-[var(--accent)]'}`}>
                 {stat.label}
               </p>
-              <div className={`text-[5rem] sm:text-7xl lg:text-[8rem] xl:text-[10rem] 2xl:text-[12rem] font-medium tracking-tighter leading-none ${stat.colSpan?.includes('text-white') ? 'text-white' : 'text-[#0A0A0A]'}`}>
+              <div className={`serif text-[5rem] sm:text-7xl lg:text-[8rem] xl:text-[10rem] 2xl:text-[12rem] font-light tracking-tighter leading-none ${stat.colSpan?.includes('text-white') ? 'text-white' : 'text-[#171614]'}`}>
                 <AnimatedCounter end={stat.value} start={isInView} />
                 <span className={stat.colSpan?.includes('text-white') ? 'text-white' : 'text-[var(--accent)]'}>{stat.suffix}</span>
               </div>

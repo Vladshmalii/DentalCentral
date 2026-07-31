@@ -3,7 +3,7 @@ import { fadeUp, staggerContainer } from '@/lib/animations'
 
 export default function Services() {
   return (
-    <section className="py-32 bg-white border-t border-[#E5E5E5]" id="services">
+    <section className="py-32 bg-white border-t border-[#E7E2D9]" id="services">
       <div className="section-container">
         
         <motion.div 
@@ -13,12 +13,12 @@ export default function Services() {
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
         >
-          <motion.h2 
+          <motion.h2
             variants={fadeUp}
             className="text-4xl sm:text-5xl lg:text-7xl font-light text-[var(--foreground)] tracking-tight leading-[1.1] mb-6"
           >
             Сучасний підхід <br />
-            <span className="font-black italic">у вашому місті</span>
+            <span className="serif italic">у вашому місті</span>
           </motion.h2>
           <motion.p 
             variants={fadeUp}
@@ -38,12 +38,12 @@ export default function Services() {
           {/* Card 1: Surgery (Dark, Wide) */}
           <motion.div 
             variants={fadeUp}
-            className="md:col-span-2 rounded-3xl p-10 sm:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 bg-[#1D1D1F] flex flex-col justify-between min-h-[340px] cursor-pointer"
+            className="md:col-span-2 rounded-3xl p-10 sm:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 bg-[#201F1B] flex flex-col justify-between min-h-[340px] cursor-pointer"
           >
             <div className="text-white/40 text-sm tracking-[0.2em] uppercase font-semibold mb-12">Хірургія</div>
             <div>
               <h3 className="text-4xl sm:text-5xl lg:text-6xl font-light mb-4 tracking-tight text-white">
-                <span className="font-black italic opacity-90">Імплантація</span>
+                <span className="serif italic font-normal opacity-90">Імплантація</span>
               </h3>
               <p className="font-light leading-relaxed text-white/80 max-w-md text-lg">
                 Безболісне відновлення втрачених зубів надійними імплантатами преміум-класу (Швейцарія, Корея), які приживаються у 99% випадків.
@@ -64,7 +64,7 @@ export default function Services() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
             <div className="absolute inset-0 p-10 sm:p-14 flex flex-col justify-end">
               <div className="text-white/60 text-sm tracking-[0.2em] uppercase font-semibold mb-4">Естетика</div>
-              <h3 className="text-4xl sm:text-5xl font-black italic mb-3 tracking-tight text-white">
+              <h3 className="text-4xl sm:text-5xl serif italic font-normal mb-3 tracking-tight text-white">
                 Вініри
               </h3>
               <p className="font-light leading-relaxed text-white/80 text-base">
@@ -76,14 +76,14 @@ export default function Services() {
           {/* Card 3: Orthodontics (Small, Light) */}
           <motion.div 
             variants={fadeUp}
-            className="md:col-span-1 bg-[#F5F5F7] rounded-3xl p-10 xl:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 min-h-[360px] xl:min-h-[460px] 2xl:min-h-[520px] flex flex-col justify-end"
+            className="md:col-span-1 bg-[#F1EDE5] rounded-3xl p-10 xl:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 min-h-[360px] xl:min-h-[460px] 2xl:min-h-[520px] flex flex-col justify-end"
           >
             <div className="text-[var(--accent)] text-sm tracking-[0.2em] uppercase font-semibold mb-8">Ортодонтія</div>
             <div>
-              <h3 className="text-3xl sm:text-4xl font-light mb-3 tracking-tight text-[#0A0A0A]">
+              <h3 className="text-3xl sm:text-4xl font-light mb-3 tracking-tight text-[#171614]">
                 Вирівнювання
               </h3>
-              <p className="font-light leading-relaxed text-[#737373] text-base">
+              <p className="font-light leading-relaxed text-[#85807A] text-base">
                 Непомітні капи-елайнери та естетичні керамічні брекет-системи.
               </p>
             </div>
@@ -96,26 +96,29 @@ export default function Services() {
           >
             <div className="text-[var(--accent)] text-sm tracking-[0.2em] uppercase font-semibold mb-8">Ендодонтія</div>
             <div>
-              <h3 className="text-3xl sm:text-4xl font-light mb-3 tracking-tight text-[#0A0A0A]">
-                Лікування під <span className="font-black italic">мікроскопом</span>
+              <h3 className="text-3xl sm:text-4xl font-light mb-3 tracking-tight text-[#171614]">
+                Лікування під <span className="serif italic font-normal">мікроскопом</span>
               </h3>
-              <p className="font-light leading-relaxed text-[#737373] text-base">
+              <p className="font-light leading-relaxed text-[#85807A] text-base">
                 Ювелірне рятування "безнадійних" зубів під потужним збільшенням.
               </p>
             </div>
           </motion.div>
 
-          {/* Card 5: Pediatric (Accent Blue, Wide) */}
-          <motion.div 
+          {/* Card 5: Pediatric (Wide, restrained accent) */}
+          <motion.div
             variants={fadeUp}
-            className="md:col-span-2 rounded-3xl p-10 sm:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 bg-[var(--accent)] min-h-[300px] flex flex-col justify-between cursor-pointer"
+            className="md:col-span-2 rounded-3xl p-10 sm:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 bg-[var(--accent-tint)] min-h-[300px] flex flex-col justify-between cursor-pointer"
           >
-            <div className="text-white/50 text-sm tracking-[0.2em] uppercase font-semibold mb-8">Педіатрія</div>
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-6 h-[1px] bg-[var(--accent)]" />
+              <span className="text-[var(--accent)] text-sm tracking-[0.2em] uppercase font-semibold">Педіатрія</span>
+            </div>
             <div>
-              <h3 className="text-4xl sm:text-5xl font-light mb-4 tracking-tight text-white">
-                Дитяча <span className="font-black italic opacity-90">стоматологія</span>
+              <h3 className="text-4xl sm:text-5xl font-light mb-4 tracking-tight text-[#171614]">
+                Дитяча <span className="serif italic font-normal text-[var(--accent)]">стоматологія</span>
               </h3>
-              <p className="font-light leading-relaxed text-white/90 max-w-md text-lg">
+              <p className="font-light leading-relaxed text-[var(--muted)] max-w-md text-lg">
                 Лагідне лікування найменших пацієнтів без болю та сліз. Застосовуємо безпечну анестезію та лікування уві сні.
               </p>
             </div>
@@ -124,14 +127,14 @@ export default function Services() {
           {/* Card 6: Hygiene (Small, White) */}
           <motion.div 
             variants={fadeUp}
-            className="md:col-span-1 bg-white border border-[#E5E5E5] rounded-3xl p-10 xl:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 min-h-[360px] xl:min-h-[460px] 2xl:min-h-[520px] flex flex-col justify-end"
+            className="md:col-span-1 bg-white border border-[#E7E2D9] rounded-3xl p-10 xl:p-14 shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-500 min-h-[360px] xl:min-h-[460px] 2xl:min-h-[520px] flex flex-col justify-end"
           >
             <div className="text-[var(--accent)] text-sm tracking-[0.2em] uppercase font-semibold mb-8">Профілактика</div>
             <div>
-              <h3 className="text-3xl sm:text-4xl font-light mb-3 tracking-tight text-[#0A0A0A]">
-                Гігієна <span className="font-black italic">GBT</span>
+              <h3 className="text-3xl sm:text-4xl font-light mb-3 tracking-tight text-[#171614]">
+                Гігієна <span className="serif italic font-normal">GBT</span>
               </h3>
-              <p className="font-light leading-relaxed text-[#737373] text-base">
+              <p className="font-light leading-relaxed text-[#85807A] text-base">
                 Безболісна Spa-процедура для зубів та лазерне відбілювання емалі.
               </p>
             </div>

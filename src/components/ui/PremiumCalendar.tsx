@@ -121,21 +121,21 @@ export function PremiumCalendar({ value, onChange }: PremiumCalendarProps) {
     <div className="w-full">
       {/* Calendar Header */}
       <div className="flex items-center justify-between mb-4">
-        <h4 className="text-[#0A0A0A] font-medium text-lg">
+        <h4 className="text-[#171614] font-medium text-lg">
           {MONTH_NAMES[currentDate.getMonth()]} {currentDate.getFullYear()}
         </h4>
         <div className="flex gap-2">
           <button 
             type="button" 
             onClick={handlePrevMonth}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#F5F5F7] transition-colors text-[#0A0A0A]"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#F1EDE5] transition-colors text-[#171614]"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <button 
             type="button" 
             onClick={handleNextMonth}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#F5F5F7] transition-colors text-[#0A0A0A]"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#F1EDE5] transition-colors text-[#171614]"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
           </button>
@@ -145,7 +145,7 @@ export function PremiumCalendar({ value, onChange }: PremiumCalendarProps) {
       {/* Weekdays */}
       <div className="grid grid-cols-7 gap-1 mb-2">
         {DAYS_OF_WEEK.map(day => (
-          <div key={day} className="text-center text-[#737373] text-[10px] uppercase tracking-widest font-semibold py-2">
+          <div key={day} className="text-center text-[#85807A] text-[10px] uppercase tracking-widest font-semibold py-2">
             {day}
           </div>
         ))}
@@ -167,11 +167,11 @@ export function PremiumCalendar({ value, onChange }: PremiumCalendarProps) {
                 onClick={() => !isDisabled && handleDayClick(day.dateString, day.isPast, day.isFullyBooked)}
                 className={`
                   relative h-10 w-full flex items-center justify-center rounded-full text-sm transition-all duration-300 overflow-hidden
-                  ${isSelected ? 'bg-[#0A0A0A] text-white font-medium shadow-md scale-105' : 'text-[#0A0A0A] hover:bg-[#F5F5F7]'}
+                  ${isSelected ? 'bg-[#171614] text-white font-medium shadow-md scale-105' : 'text-[#171614] hover:bg-[#F1EDE5]'}
                   ${isDisabled ? (day.isPast ? 'opacity-30 cursor-default hover:bg-transparent' : 'cursor-default') : 'cursor-pointer'}
                 `}
               >
-                <span className={`transition-all duration-300 block ${day.isFullyBooked && !day.isPast ? 'text-[#737373] group-hover:-translate-y-4 group-hover:opacity-0 line-through decoration-[#737373]/50' : ''}`}>
+                <span className={`transition-all duration-300 block ${day.isFullyBooked && !day.isPast ? 'text-[#85807A] group-hover:-translate-y-4 group-hover:opacity-0 line-through decoration-[#85807A]/50' : ''}`}>
                   {day.dayNumber}
                 </span>
                 
@@ -180,7 +180,7 @@ export function PremiumCalendar({ value, onChange }: PremiumCalendarProps) {
                 )}
 
                 {day.isFullyBooked && !day.isPast && (
-                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold tracking-widest text-[#0A0A0A] opacity-0 translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                  <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold tracking-widest text-[#171614] opacity-0 translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                     ЗАЙНЯТО
                   </span>
                 )}
@@ -198,9 +198,9 @@ export function PremiumCalendar({ value, onChange }: PremiumCalendarProps) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-t border-[#E5E5E5] pt-4"
+            className="border-t border-[#E7E2D9] pt-4"
           >
-            <h5 className="text-sm font-medium text-[#0A0A0A] mb-3">Доступний час:</h5>
+            <h5 className="text-sm font-medium text-[#171614] mb-3">Доступний час:</h5>
             <div className="flex flex-wrap gap-2">
               {slotsForSelectedDay.map(slot => {
                 const isTimeSelected = slot.time === selectedTimeStr
@@ -216,16 +216,16 @@ export function PremiumCalendar({ value, onChange }: PremiumCalendarProps) {
                           ? 'cursor-default bg-transparent border-transparent' 
                           : isTimeSelected 
                             ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md' 
-                            : 'bg-white text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A] hover:bg-[#F5F5F7]'
+                            : 'bg-white text-[#171614] border-[#E7E2D9] hover:border-[#171614] hover:bg-[#F1EDE5]'
                         }
                       `}
                     >
-                      <span className={`transition-all duration-300 block ${!slot.available ? 'text-[#737373] group-hover:-translate-y-4 group-hover:opacity-0 line-through decoration-[#737373]/50' : ''}`}>
+                      <span className={`transition-all duration-300 block ${!slot.available ? 'text-[#85807A] group-hover:-translate-y-4 group-hover:opacity-0 line-through decoration-[#85807A]/50' : ''}`}>
                         {slot.time}
                       </span>
                       
                       {!slot.available && (
-                        <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold tracking-[0.15em] text-[#0A0A0A] opacity-0 translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                        <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold tracking-[0.15em] text-[#171614] opacity-0 translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                           ЗАЙНЯТО
                         </span>
                       )}
@@ -239,13 +239,13 @@ export function PremiumCalendar({ value, onChange }: PremiumCalendarProps) {
       </AnimatePresence>
 
       {/* Calendar Legend */}
-      <div className="mt-6 pt-4 border-t border-[#E5E5E5] flex items-center justify-center gap-6 text-[10px] text-[#737373] uppercase tracking-widest font-medium">
+      <div className="mt-6 pt-4 border-t border-[#E7E2D9] flex items-center justify-center gap-6 text-[10px] text-[#85807A] uppercase tracking-widest font-medium">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
           <span>Сьогодні</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="line-through decoration-[#737373] opacity-60">25</span>
+          <span className="line-through decoration-[#85807A] opacity-60">25</span>
           <span>Зайнято</span>
         </div>
       </div>

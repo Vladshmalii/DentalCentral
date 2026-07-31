@@ -46,17 +46,17 @@ export default function Header({ onBookingClick }: HeaderProps) {
       <div className="section-container">
         <nav className="flex items-center justify-between h-20 lg:h-24">
           {/* Logo */}
-          <a href="#hero" className={`text-sm sm:text-base font-light tracking-[0.3em] uppercase transition-colors duration-300 ${scrolled ? 'text-[#0A0A0A]' : 'text-white'}`}>
-            Dental<span className={`font-black ml-2 ${scrolled ? 'text-[var(--accent)]' : 'text-[var(--accent)]'}`}>Central</span>
+          <a href="#hero" className={`serif text-lg sm:text-xl tracking-[-0.01em] transition-colors duration-300 ${scrolled ? 'text-[#171614]' : 'text-white'}`}>
+            Dental <span className="italic font-normal text-[var(--accent)]">Central</span>
           </a>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-11">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-[10px] uppercase tracking-[0.3em] font-bold transition-colors duration-300 hover:text-[var(--accent)] ${scrolled ? 'text-[#0A0A0A]' : 'text-white'}`}
+                className={`eyebrow transition-colors duration-300 hover:text-[var(--accent)] ${scrolled ? 'text-[#171614]' : 'text-white/90'}`}
               >
                 {link.label}
               </a>
@@ -66,10 +66,10 @@ export default function Header({ onBookingClick }: HeaderProps) {
           {/* Desktop CTA */}
           <button
             onClick={onBookingClick}
-            className={`hidden lg:flex items-center justify-center px-8 py-3.5 text-xs tracking-widest uppercase font-semibold transition-all duration-300 cursor-pointer ${
-              scrolled 
-                ? 'bg-[#0A0A0A] text-white hover:bg-[var(--accent)]' 
-                : 'bg-white text-[#0A0A0A] hover:bg-[var(--accent)] hover:text-white'
+            className={`hidden lg:flex items-center justify-center px-8 py-3.5 text-[11px] tracking-[0.2em] uppercase font-semibold transition-all duration-300 cursor-pointer rounded-full ${
+              scrolled
+                ? 'bg-[#171614] text-white hover:bg-[var(--accent)]'
+                : 'bg-white text-[#171614] hover:bg-[var(--accent)] hover:text-white'
             }`}
           >
             Візит
@@ -78,7 +78,7 @@ export default function Header({ onBookingClick }: HeaderProps) {
           {/* Mobile burger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden flex items-center justify-center transition-colors cursor-pointer ${scrolled ? 'text-[#0A0A0A]' : 'text-white'}`}
+            className={`lg:hidden flex items-center justify-center transition-colors cursor-pointer ${scrolled ? 'text-[#171614]' : 'text-white'}`}
             aria-label="Меню"
           >
             {mobileOpen ? <X size={28} strokeWidth={1} /> : <Menu size={28} strokeWidth={1} />}
@@ -105,7 +105,7 @@ export default function Header({ onBookingClick }: HeaderProps) {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1, duration: 0.4 }}
-                  className="text-2xl font-light text-[#0A0A0A] tracking-tight hover:text-[var(--accent)] transition-colors"
+                  className="text-2xl font-light text-[#171614] tracking-tight hover:text-[var(--accent)] transition-colors"
                 >
                   {link.label}
                 </motion.a>
@@ -118,7 +118,7 @@ export default function Header({ onBookingClick }: HeaderProps) {
                   setMobileOpen(false)
                   onBookingClick()
                 }}
-                className="mt-8 w-full max-w-xs py-5 bg-[#0A0A0A] text-white text-xs tracking-widest uppercase font-semibold hover:bg-[var(--accent)] transition-colors cursor-pointer"
+                className="mt-8 w-full max-w-xs py-5 rounded-full bg-[#171614] text-white text-xs tracking-widest uppercase font-semibold hover:bg-[var(--accent)] transition-colors cursor-pointer"
               >
                 Призначити візит
               </motion.button>
